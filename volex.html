@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Volex | فوليكس - واجهة متطورة</title>
+  <!-- خطوط عربية -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Readex+Pro:wght@300;500;700&display=swap" rel="stylesheet">
+  <!-- أيقونات -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Cairo', 'Readex Pro', sans-serif;
+      background: radial-gradient(circle at 20% 10%, #0a0f1e, #02040a);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* تأثيرات ضوئية خلفية */
+    .bg-glow {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .glow-circle {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: 0.25;
+      animation: floatGlow 12s infinite alternate ease-in-out;
+    }
+
+    .glow-circle:nth-child(1) {
+      width: 70vw;
+      height: 70vw;
+      background: #6d28d9;
+      top: -20%;
+      left: -15%;
+      animation-duration: 15s;
+    }
+
+    .glow-circle:nth-child(2) {
+      width: 65vw;
+      height: 65vw;
+      background: #2563eb;
+      bottom: -20%;
+      right: -10%;
+      animation-duration: 18s;
+      animation-delay: 2s;
+    }
+
+    .glow-circle:nth-child(3) {
+      width: 50vw;
+      height: 50vw;
+      background: #7c3aed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      animation-duration: 20s;
+      opacity: 0.15;
+    }
+
+    @keyframes floatGlow {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(4%, 5%) scale(1.2); }
+    }
+
+    /* الحاوية الرئيسية */
+    .glass-container {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 1100px;
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 3.5rem;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.7), inset 0 0 30px rgba(255, 255, 255, 0.03);
+      padding: 2.5rem 2.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2.8rem;
+    }
+
+    /* الشريط العلوي */
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .logo-icon {
+      font-size: 2.8rem;
+      color: #a78bfa;
+      filter: drop-shadow(0 0 12px #8b5cf6);
+    }
+
+    .logo-text {
+      font-family: 'Readex Pro', 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 2.4rem;
+      background: linear-gradient(135deg, #e9d5ff, #c4b5fd, #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      background: rgba(255, 255, 255, 0.04);
+      padding: 0.7rem 2rem;
+      border-radius: 3rem;
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .nav-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: #ddd6fe;
+      text-shadow: 0 0 10px #a78bfa;
+    }
+
+    .user-badge {
+      background: rgba(139, 92, 246, 0.15);
+      border: 1px solid rgba(167, 139, 250, 0.3);
+      border-radius: 2.5rem;
+      padding: 0.5rem 1.2rem;
+      color: #e9d5ff;
+      font-weight: 600;
+    }
+
+    /* شبكة المحتوى */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    /* بطاقة الدخول */
+    .login-card {
+      background: rgba(10, 15, 30, 0.5);
+      backdrop-filter: blur(25px);
+      -webkit-backdrop-filter: blur(25px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 2.8rem;
+      padding: 2.5rem 2.2rem;
+      box-shadow: 0 25px 50px -10px rgba(0, 0, 0, 0.7);
+    }
+
+    .login-card h2 {
+      font-size: 2rem;
+      font-weight: 800;
+      background: linear-gradient(to left, #f3e8ff, #c084fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.4rem;
+    }
+
+    .subtitle {
+      color: #94a3b8;
+      margin-bottom: 2rem;
+      font-size: 0.95rem;
+    }
+
+    .input-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .input-group label {
+      display: block;
+      color: #cbd5e1;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    /* ⭐ حقل الإدخال مع زر الإظهار ⭐ */
+    .input-field {
+      display: flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 1.5rem;
+      padding: 0.8rem 1.4rem;
+      transition: 0.2s;
+    }
+
+    .input-field i {
+      color: #8b5cf6;
+      font-size: 1.2rem;
+      margin-left: 0.8rem;
+    }
+
+    .input-field input {
+      background: transparent;
+      border: none;
+      width: 100%;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1rem;
+      color: #f1f5f9;
+      outline: none;
+    }
+
+    .input-field input::placeholder {
+      color: #64748b;
+    }
+
+    .input-field:focus-within {
+      border-color: #a78bfa;
+      box-shadow: 0 0 15px rgba(139, 92, 246, 0.3);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    /* ⭐⭐ زر إظهار/إخفاء كلمة المرور ⭐⭐ */
+    .toggle-password {
+      background: transparent;
+      border: none;
+      color: #8b5cf6;
+      cursor: pointer;
+      padding: 5px 8px;
+      font-size: 1.2rem;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+    }
+
+    .toggle-password:hover {
+      color: #c4b5fd;
+      background: rgba(139, 92, 246, 0.1);
+      transform: scale(1.15);
+    }
+
+    .toggle-password:active {
+      transform: scale(0.95);
+    }
+
+    .options-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 1.2rem 0 1.8rem;
+      font-size: 0.85rem;
+      color: #94a3b8;
+    }
+
+    .checkbox {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      cursor: pointer;
+    }
+
+    .forgot {
+      color: #c4b5fd;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .btn-login {
+      width: 100%;
+      background: linear-gradient(115deg, #6d28d9, #4f46e5);
+      border: none;
+      padding: 1rem;
+      border-radius: 2rem;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: white;
+      cursor: pointer;
+      transition: all 0.25s;
+      box-shadow: 0 10px 25px -5px rgba(109, 40, 217, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      margin-bottom: 1.5rem;
+    }
+
+    .btn-login:hover {
+      background: linear-gradient(115deg, #7c3aed, #6366f1);
+      box-shadow: 0 15px 30px -5px #6d28d9;
+      transform: translateY(-2px);
+    }
+
+    .social-login {
+      display: flex;
+      justify-content: center;
+      gap: 1.4rem;
+      margin-top: 1rem;
+    }
+
+    .social-icon {
+      background: rgba(255, 255, 255, 0.04);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #cbd5e1;
+      font-size: 1.3rem;
+      transition: 0.2s;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      cursor: pointer;
+    }
+
+    .social-icon:hover {
+      background: #8b5cf620;
+      color: #c084fc;
+      border-color: #a78bfa;
+    }
+
+    /* الجانب الأيمن */
+    .brand-showcase {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .brand-title {
+      font-size: 2.9rem;
+      font-weight: 900;
+      line-height: 1.3;
+      background: linear-gradient(to bottom, #ffffff, #c4b5fd);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .feature-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.3rem;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: rgba(255, 255, 255, 0.02);
+      padding: 0.8rem 1.2rem;
+      border-radius: 1.8rem;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .feature-icon {
+      background: rgba(139, 92, 246, 0.2);
+      color: #c4b5fd;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+
+    .feature-text {
+      color: #e2e8f0;
+      font-weight: 600;
+    }
+
+    .stats-mini {
+      display: flex;
+      gap: 1.8rem;
+      margin-top: 0.8rem;
+    }
+
+    .stat h3 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #ddd6fe;
+    }
+
+    .stat p {
+      color: #94a3b8;
+      font-size: 0.8rem;
+    }
+
+    @media (max-width: 800px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+      .glass-container {
+        padding: 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- تأثيرات الخلفية -->
+  <div class="bg-glow">
+    <div class="glow-circle"></div>
+    <div class="glow-circle"></div>
+    <div class="glow-circle"></div>
+  </div>
+
+  <!-- الحاوية الرئيسية -->
+  <div class="glass-container">
+    <!-- الشريط العلوي -->
+    <div class="navbar">
+      <div class="logo">
+        <i class="fa-solid fa-cube logo-icon"></i>
+        <span class="logo-text">Volex</span>
+      </div>
+      <div class="nav-links">
+        <a href="#"><i class="fa-solid fa-chart-line"></i> لوحة التحكم</a>
+        <a href="#"><i class="fa-solid fa-globe"></i> استكشاف</a>
+        <a href="#"><i class="fa-solid fa-circle-nodes"></i> التقنية</a>
+      </div>
+      <div class="user-badge">
+        <i class="fa-solid fa-fingerprint"></i> فوليكس ID
+      </div>
+    </div>
+
+    <!-- المحتوى الرئيسي -->
+    <div class="hero-grid">
+      <!-- بطاقة تسجيل الدخول -->
+      <div class="login-card">
+        <h2>أهلاً بعودتك</h2>
+        <div class="subtitle">
+          <i class="fa-solid fa-sparkle" style="color: #a78bfa;"></i> منصة Volex الذكية
+        </div>
+        
+        <!-- حقل البريد الإلكتروني -->
+        <div class="input-group">
+          <label>البريد الإلكتروني أو اسم المستخدم</label>
+          <div class="input-field">
+            <i class="fa-solid fa-envelope"></i>
+            <input type="text" placeholder="user@volex.com" dir="ltr">
+          </div>
+        </div>
+        
+        <!-- ⭐⭐⭐ حقل كلمة المرور مع زر الإظهار ⭐⭐⭐ -->
+        <div class="input-group">
+          <label>كلمة المرور</label>
+          <div class="input-field">
+            <i class="fa-solid fa-lock"></i>
+            <input 
+              type="password" 
+              id="passwordInput" 
+              placeholder="••••••••" 
+              dir="ltr"
+            >
+            <!-- 👇 هذا هو زر إظهار/إخفاء كلمة المرور 👇 -->
+            <button 
+              class="toggle-password" 
+              onclick="togglePassword()" 
+              title="إظهار كلمة المرور"
+            >
+              <i class="fa-solid fa-eye" id="toggleIcon"></i>
+            </button>
+          </div>
+        </div>
+        
+        <!-- خيارات إضافية -->
+        <div class="options-row">
+          <label class="checkbox">
+            <input type="checkbox" checked style="accent-color: #7c3aed;"> تذكرني
+          </label>
+          <a href="#" class="forgot">نسيت كلمة المرور؟</a>
+        </div>
+        
+        <!-- زر تسجيل الدخول -->
+        <button class="btn-login">
+          <i class="fa-solid fa-arrow-right-to-bracket"></i> تسجيل الدخول
+        </button>
+        
+        <!-- تسجيل الدخول الاجتماعي -->
+        <div style="text-align: center; color: #64748b; margin: 0.8rem 0; font-size: 0.8rem;">أو سجل عبر</div>
+        <div class="social-login">
+          <div class="social-icon"><i class="fa-brands fa-google"></i></div>
+          <div class="social-icon"><i class="fa-brands fa-apple"></i></div>
+          <div class="social-icon"><i class="fa-brands fa-x-twitter"></i></div>
+          <div class="social-icon"><i class="fa-brands fa-github"></i></div>
+        </div>
+      </div>
+
+      <!-- لوحة العرض -->
+      <div class="brand-showcase">
+        <div class="brand-title">
+          مستقبل <br>التقنية <span style="color: #c084fc;">بين يديك</span>
+        </div>
+        <div class="feature-list">
+          <div class="feature-item">
+            <div class="feature-icon"><i class="fa-solid fa-bolt"></i></div>
+            <span class="feature-text">أداء فائق السرعة</span>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon"><i class="fa-solid fa-shield-haltered"></i></div>
+            <span class="feature-text">تشفير من الجيل التالي</span>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+            <span class="feature-text">ذكاء اصطناعي مدمج</span>
+          </div>
+        </div>
+        <div class="stats-mini">
+          <div class="stat">
+            <h3>+٢٤ ألف</h3>
+            <p>مستخدم نشط</p>
+          </div>
+          <div class="stat">
+            <h3>٩٩.٩٪</h3>
+            <p>وقت تشغيل</p>
+          </div>
+          <div class="stat">
+            <h3>V3</h3>
+            <p>الجيل الجديد</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ⭐⭐⭐ سكريبت زر إظهار/إخفاء كلمة المرور ⭐⭐⭐ -->
+  <script>
+    function togglePassword() {
+      // جلب عناصر HTML
+      const passwordInput = document.getElementById('passwordInput');
+      const toggleIcon = document.getElementById('toggleIcon');
+      
+      // التحقق من نوع الحقل حالياً
+      if (passwordInput.type === 'password') {
+        // إذا كان مخفياً → أظهره
+        passwordInput.type = 'text';
+        // تغيير الأيقونة إلى عين مغلقة
+        toggleIcon.classList.remove('fa-eye');
+        toggleIcon.classList.add('fa-eye-slash');
+      } else {
+        // إذا كان ظاهراً → أخفه
+        passwordInput.type = 'password';
+        // تغيير الأيقونة إلى عين مفتوحة
+        toggleIcon.classList.remove('fa-eye-slash');
+        toggleIcon.classList.add('fa-eye');
+      }
+    }
+  </script>
+</body>
+</html>
